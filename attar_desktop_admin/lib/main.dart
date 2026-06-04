@@ -6,7 +6,6 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
-
 // أضف هذا السطر لاستدعاء ملف الربط التلقائي
 import 'firebase_options.dart';
 
@@ -16,8 +15,7 @@ void main() async {
   // تهيئة الفايربيز باستخدام إعدادات الملف المولد تلقائياً
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  runApp(const DesktopOrderApp()); // في مشروع اللابتوب
-  // أو runApp(const MobileOrderApp()); // في مشروع الهاتف
+  runApp(const DesktopOrderApp()); // تشغيل مشروع اللابتوب
 }
 
 // =========================================================================
@@ -88,7 +86,7 @@ class PrintService {
             child: pw.Container(
               padding: const pw.EdgeInsets.all(12),
               child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start, // <--- تم التصحيح هنا
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Center(
                     child: pw.Text(
@@ -173,12 +171,14 @@ class PrintService {
       printer: const Printer(url: 'default'),
       onLayout: (PdfPageFormat format) async => pdf.save(),
     );
+  }
+}
 
 // =========================================================================
 // 3. التطبيق الرئيسي والواجهات (Main UI Layout)
 // =========================================================================
 class DesktopOrderApp extends StatelessWidget {
-  const DesktopOrderApp({Key? key}) : super(key: key);
+  const DesktopOrderApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -198,7 +198,7 @@ class DesktopOrderApp extends StatelessWidget {
 }
 
 class MainDesktopShell extends StatefulWidget {
-  const MainDesktopShell({Key? key}) : super(key: key);
+  const MainDesktopShell({super.key});
 
   @override
   State<MainDesktopShell> createState() => _MainDesktopShellState();
@@ -300,7 +300,8 @@ class _MainDesktopShellState extends State<MainDesktopShell> {
           return Padding(
             padding: const EdgeInsets.all(24.0),
             child: Column(
-              cross: CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  CrossAxisAlignment.start, // <--- تم التصحيح هنا
               children: [
                 const Text(
                   'إحصائيات اليوم اللحظية',
@@ -336,7 +337,19 @@ class _MainDesktopShellState extends State<MainDesktopShell> {
                 const SizedBox(height: 8),
                 Row(
                   children: const [
-                    Icon(Icons.gstatus_badge, color: Colors.green),
+                    Row(
+                      children: const [
+                        Icon(
+                          Icons.cloud_done,
+                          color: Colors.green,
+                        ), // <--- تم تصحيح اسم الأيقونة هنا
+                        SizedBox(width: 8),
+                        Text(
+                          'قاعدة بيانات Firebase متصلة ومستعدة للاستقبال اللحظي...',
+                          style: TextStyle(color: Colors.green),
+                        ),
+                      ],
+                    ),
                     SizedBox(width: 8),
                     Text(
                       'قاعدة بيانات Firebase متصلة ومستعدة للاستقبال اللحظي...',
@@ -364,7 +377,7 @@ class _MainDesktopShellState extends State<MainDesktopShell> {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
-            cross: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start, // <--- تم التصحيح هنا
             children: [
               Text(
                 title,
@@ -525,7 +538,7 @@ class _MainDesktopShellState extends State<MainDesktopShell> {
         child: MaxWidthContainer(
           maxWidth: 500,
           child: Column(
-            cross: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start, // <--- تم التصحيح هنا
             children: [
               const Text(
                 'تخصيص أبعاد ورق الطباعة',
@@ -602,10 +615,10 @@ class MaxWidthContainer extends StatelessWidget {
   final double maxWidth;
   final Widget child;
   const MaxWidthContainer({
-    Key? key,
+    super.key,
     required this.maxWidth,
     required this.child,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
