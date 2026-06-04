@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "358344640470",
+    "project_id": "attar-delivery-system",
+    "storage_bucket": "attar-delivery-system.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:358344640470:android:757cd513f413e3518a8677",
+        "android_client_info": {
+          "package_name": "com.example.attar_delivery_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPs0GmwSzs1XZWisDBS-Syna-3UPAGSjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
